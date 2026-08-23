@@ -1,7 +1,26 @@
+import type { Metadata } from "next";
+import { HomeHero } from "@/components/sections/home-hero";
+import {
+  HomeHow,
+  HomeImpact,
+  HomeJoin,
+  HomeSupport,
+} from "@/components/sections/home-v2";
+
+export const metadata: Metadata = {
+  title: "Keep good food moving",
+  description:
+    "See how Gather helps surplus food move from local businesses to organizations that can put it to good use.",
+};
+
 export default function Home() {
   return (
-    <main className="grid min-h-screen place-items-center">
-      <h1 className="text-4xl font-semibold">Gather</h1>
-    </main>
+    <>
+      <HomeHero />
+      <HomeJoin />
+      <HomeHow />
+      <HomeImpact />
+      <HomeSupport />
+    </>
   );
 }
