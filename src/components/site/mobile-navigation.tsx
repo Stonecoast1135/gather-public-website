@@ -2,25 +2,28 @@
 
 import Link from "next/link";
 import { useRef } from "react";
-import {
-  audienceNavigation,
-  primaryNavigation,
-  utilityNavigation,
-} from "@/content/navigation";
+import { audienceNavigation, primaryNavigation, utilityNavigation } from "@/content/navigation";
 import { ArrowIcon, ButtonLink } from "@/components/ui/button-link";
 import { BrandMark } from "@/components/ui/brand-mark";
 
-export function MobileNavigation({ appUrl }: { appUrl?: string }) {
+export function MobileNavigation({
+  appUrl,
+  pathname,
+}: {
+  appUrl?: string;
+  pathname: string;
+}) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   function openMenu() {
     dialogRef.current?.showModal();
+    requestAnimationFrame(() => closeRef.current?.focus());
   }
 
   function closeMenu() {
     dialogRef.current?.close();
-    triggerRef.current?.focus();
   }
 
   return (
@@ -34,10 +37,7 @@ export function MobileNavigation({ appUrl }: { appUrl?: string }) {
         type="button"
       >
         <span>Menu</span>
-        <span aria-hidden="true" className="mobile-menu-trigger__icon">
-          <i />
-          <i />
-        </span>
+        <span aria-hidden="true" className="mobile-menu-trigger__icon"><i /><i /></span>
       </button>
       <dialog
         aria-labelledby="mobile-menu-title"
@@ -46,6 +46,7 @@ export function MobileNavigation({ appUrl }: { appUrl?: string }) {
           event.preventDefault();
           closeMenu();
         }}
+        onClose={() => triggerRef.current?.focus()}
         onKeyDown={(event) => {
           if (event.key === "Escape") {
             event.preventDefault();
@@ -56,47 +57,43 @@ export function MobileNavigation({ appUrl }: { appUrl?: string }) {
       >
         <div className="mobile-menu__panel">
           <header className="mobile-menu__header">
-            <span id="mobile-menu-title">
-              <BrandMark inverse />
-            </span>
+            <span id="mobile-menu-title"><BrandMark inverse /></span>
             <button
               aria-label="Close menu"
               className="mobile-menu__close"
               onClick={closeMenu}
+              ref={closeRef}
               type="button"
-            >
-              <span aria-hidden="true" />
-            </button>
+            />
           </header>
           <nav aria-label="Mobile primary navigation" className="mobile-menu__nav">
             {primaryNavigation.map((item, index) => (
-              <Link href={item.href} key={item.href} onClick={closeMenu}>
-                <span aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+              <Link
+                aria-current={pathname === item.href ? "page" : undefined}
+                href={item.href}
+                key={item.href}
+                onClick={closeMenu}
+              >
+                <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                 {item.label}
                 <ArrowIcon />
               </Link>
             ))}
           </nav>
           <div className="mobile-menu__audiences">
-            <p>Find your pathway</p>
-            {audienceNavigation.map((item) => (
+            <p>Ways to take part</p>
+            {[...audienceNavigation, ...utilityNavigation].map((item) => (
               <Link href={item.href} key={item.href} onClick={closeMenu}>
-                {item.label}
-              </Link>
-            ))}
-            {utilityNavigation.map((item) => (
-              <Link href={item.href} key={item.href} onClick={closeMenu}>
-                {item.label}
+                {item.label === "Schools" ? "Schools & programs" : item.label}
               </Link>
             ))}
           </div>
+          <div aria-hidden="true" className="mobile-menu__route"><i /><i /></div>
           <div className="mobile-menu__utility">
             {appUrl ? (
               <a href={appUrl}>Log in</a>
             ) : (
-              <span aria-disabled="true">Log in · unavailable</span>
+              <span aria-disabled="true" title="Gather app access is not configured yet.">Log in</span>
             )}
             <ButtonLink href="/get-involved" onClick={closeMenu} variant="light">
               Join the movement

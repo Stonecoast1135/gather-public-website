@@ -48,7 +48,7 @@ export function MediaFrame({
             src={devSrc}
             style={position ? { objectPosition: position } : undefined}
           />
-          <span className="media-frame__dev-note">Development photography</span>
+          <span className="media-frame__dev-note">Temporary photo</span>
         </>
       ) : (
         <span className="media-frame__label">{label}</span>

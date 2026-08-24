@@ -6,6 +6,7 @@ import { MotionObserver } from "@/components/site/motion-observer";
 import { siteConfig } from "@/content/site";
 import "./globals.css";
 import "./v2-pages.css";
+import "./homepage-rebuild.css";
 
 const display = DM_Serif_Display({
   subsets: ["latin"],

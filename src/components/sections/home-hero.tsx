@@ -9,73 +9,66 @@ export function HomeHero() {
     <section aria-labelledby="home-hero-title" className="home-hero">
       <Container className="home-hero__container">
         <div className="home-hero__copy">
-          <p className="eyebrow home-hero__eyebrow">Food rescue, connected.</p>
+          <p className="eyebrow home-hero__eyebrow">Food rescue. Community power.</p>
           <h1 id="home-hero-title">
-            Keep good food <em>moving.</em>
+            <span>Keep</span>
+            <span>good food</span>
+            <span>moving.</span>
           </h1>
           <p className="home-hero__lede">
-            Gather connects surplus food with nearby organizations through
-            volunteers ready to help.
+            Gather connects surplus food with nearby organizations through volunteers ready to help.
           </p>
           <div className="home-hero__actions">
             <ButtonLink href="/how-it-works">See how Gather works</ButtonLink>
-            <ButtonLink href="/get-involved" variant="secondary">
-              Join the movement
-            </ButtonLink>
+            <ButtonLink href="/get-involved" variant="secondary">Join the movement</ButtonLink>
           </div>
           <Link className="home-hero__business-link" href="/businesses">
-            <span aria-hidden="true" />
-            Have food to donate?
-            <b aria-hidden="true">↗</b>
+            Have food to donate? <span aria-hidden="true">↗</span>
           </Link>
         </div>
 
-        <div className="home-hero__visual">
-          <MediaFrame
-            alt="Temporary development photo of food being packed in a kitchen"
-            className="home-hero__frame home-hero__frame--source"
-            devSrc="/dev-homepage-assets/home-business-packing.jpg"
-            label="Future documentary photography — food prepared for rescue"
-            position="54% 48%"
-            preload
-            sizes="(max-width: 700px) 76vw, (max-width: 1024px) 43vw, 27vw"
-            tone="moss"
-          />
-          <MediaFrame
-            alt="Temporary development photo of a food handoff"
-            className="home-hero__frame home-hero__frame--handoff"
-            devSrc="/dev-homepage-assets/home-handoff-close.jpg"
-            label="Future documentary photography — a careful handoff"
-            position="50% 55%"
-            sizes="(max-width: 700px) 48vw, (max-width: 1024px) 30vw, 18vw"
-            tone="ochre"
-          />
-          <MediaFrame
-            alt="Temporary development photo of people packing food together"
-            className="home-hero__frame home-hero__frame--community"
-            devSrc="/dev-homepage-assets/home-community-team.jpg"
-            label="Future documentary photography — community in motion"
-            position="50% 50%"
-            sizes="(max-width: 700px) 48vw, (max-width: 1024px) 30vw, 18vw"
-            tone="forest"
-          />
-          <RouteLine className="home-hero__route home-hero__route--desktop" />
-          <RouteLine
-            className="home-hero__route home-hero__route--mobile"
-            variant="hero-mobile"
-          />
-          <p className="home-hero__sequence">
-            <span>Prepared</span>
-            <i aria-hidden="true" />
-            <span>Connected</span>
-            <i aria-hidden="true" />
-            <span>Shared</span>
-          </p>
+        <div aria-label="A rescue moving from surplus to community" className="home-hero__visual">
+          <figure className="home-hero__stage home-hero__stage--source">
+            <MediaFrame
+              alt="Temporary development photo of food being packed in a kitchen"
+              className="home-hero__frame home-hero__frame--source"
+              devSrc="/dev-homepage-assets/home-business-packing.jpg"
+              label="Photo direction: a business packs useful surplus"
+              position="52% 47%"
+              preload
+              sizes="(max-width: 700px) 92vw, (max-width: 1024px) 55vw, 29vw"
+              tone="moss"
+            />
+            <figcaption><span>01</span> Surplus prepared</figcaption>
+          </figure>
+          <figure className="home-hero__stage home-hero__stage--volunteer">
+            <MediaFrame
+              alt="Temporary development photo of people moving packed food"
+              className="home-hero__frame home-hero__frame--volunteer"
+              devSrc="/dev-homepage-assets/home-community-team.jpg"
+              label="Photo direction: a volunteer moves the rescue"
+              position="52% 51%"
+              sizes="(max-width: 700px) 68vw, (max-width: 1024px) 36vw, 19vw"
+              tone="forest"
+            />
+            <figcaption><span>02</span> Volunteer connected</figcaption>
+          </figure>
+          <figure className="home-hero__stage home-hero__stage--handoff">
+            <MediaFrame
+              alt="Temporary development photo of a food handoff"
+              className="home-hero__frame home-hero__frame--handoff"
+              devSrc="/dev-homepage-assets/home-handoff-close.jpg"
+              label="Photo direction: food reaches the people who can use it"
+              position="48% 55%"
+              sizes="(max-width: 700px) 55vw, (max-width: 1024px) 32vw, 17vw"
+              tone="ochre"
+            />
+            <figcaption><span>03</span> Delivered with care</figcaption>
+          </figure>
+          <RouteLine className="home-hero__route" variant="home-hero" />
         </div>
       </Container>
-      <div aria-hidden="true" className="home-hero__landform">
-        <span />
-      </div>
+      <div aria-hidden="true" className="home-hero__transition"><i /><i /></div>
     </section>
   );
 }

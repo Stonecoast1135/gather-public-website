@@ -1,121 +1,132 @@
-import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
-import { IconMark } from "@/components/ui/icon-mark";
 import { MediaFrame } from "@/components/ui/media-frame";
 import { RouteLine } from "@/components/ui/route-line";
+import { HomeJoinSelector } from "@/components/sections/home-join-selector";
 
-const pathways = [
+const journey = [
   {
-    name: "Volunteer",
-    detail: "Move food when it fits your day.",
-    href: "/volunteers",
-    icon: "volunteer" as const,
+    number: "01",
+    label: "Surplus",
+    devSrc: "/dev-homepage-assets/home-business-packing.jpg",
+    alt: "Temporary development photo of food being packed in a kitchen",
+    direction: "Photo direction: useful surplus is prepared for pickup",
+    position: "52% 47%",
+    tone: "moss" as const,
   },
   {
-    name: "Business",
-    detail: "Give good surplus a better destination.",
-    href: "/businesses",
-    icon: "business" as const,
+    number: "02",
+    label: "Connected",
+    devSrc: "/dev-homepage-assets/home-community-team.jpg",
+    alt: "Temporary development photo of people organizing food together",
+    direction: "Photo direction: the right people get connected",
+    position: "50% 50%",
+    tone: "sage" as const,
   },
   {
-    name: "Organization",
-    detail: "Receive food your community can use.",
-    href: "/organizations",
-    icon: "organization" as const,
+    number: "03",
+    label: "Moved",
+    devSrc: "/dev-homepage-assets/home-food-box.jpg",
+    alt: "Temporary development photo of a packed box of food",
+    direction: "Photo direction: a volunteer moves the rescue",
+    position: "50% 55%",
+    tone: "forest" as const,
   },
   {
-    name: "School",
-    detail: "Make local service easier to see.",
-    href: "/schools",
-    icon: "school" as const,
+    number: "04",
+    label: "Delivered",
+    devSrc: "/dev-homepage-assets/home-handoff-close.jpg",
+    alt: "Temporary development photo of a food handoff",
+    direction: "Photo direction: food is delivered with care",
+    position: "48% 56%",
+    tone: "ochre" as const,
   },
 ];
 
-const steps = [
-  ["01", "Surplus is shared", "A business describes food that is ready to move."],
-  ["02", "The right people connect", "Nearby participants can coordinate around a rescue."],
-  ["03", "A volunteer moves it", "Pickup and delivery stay clear from one handoff to the next."],
-  ["04", "The rescue is recorded", "Completion creates a useful record of community action."],
+const measures = [
+  "Food rescued",
+  "Rescues completed",
+  "Volunteer hours",
+  "Participating businesses",
+  "Recipient organizations",
 ];
 
 export function HomeJoin() {
   return (
-    <section className="home-join" data-reveal>
+    <section aria-labelledby="home-join-title" className="home-join" data-reveal>
       <Container className="home-join__inner">
-        <div className="home-join__intro">
-          <p className="eyebrow eyebrow--inverse">Join the movement</p>
-          <h2>There is a place for you on the route.</h2>
-          <p>
-            Gather is designed around the people and organizations already doing
-            the work—making each handoff easier to understand and easier to join.
-          </p>
+        <div className="home-join__heading">
+          <div>
+            <p className="eyebrow eyebrow--inverse">One movement. Many ways in.</p>
+            <h2 id="home-join-title">Join the movement</h2>
+          </div>
+          <p>There’s more than one way to keep good food moving.</p>
         </div>
-        <div className="home-join__pathways">
-          {pathways.map((pathway, index) => (
-            <Link href={pathway.href} key={pathway.href}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <IconMark name={pathway.icon} />
-              <h3>{pathway.name}</h3>
-              <p>{pathway.detail}</p>
-              <b aria-hidden="true">↗</b>
-            </Link>
-          ))}
-        </div>
-        <div className="home-join__support">
-          <span>Not moving food today?</span>
-          <p>Support can help strengthen the route around every rescue.</p>
-          <ButtonLink href="/support" variant="light">
-            Support Gather
-          </ButtonLink>
-        </div>
+        <HomeJoinSelector />
       </Container>
+      <div aria-hidden="true" className="home-join__transition"><i /></div>
     </section>
   );
 }
 
 export function HomeHow() {
   return (
-    <section className="home-how" data-reveal>
-      <Container>
-        <div className="section-heading section-heading--offset">
-          <p className="eyebrow">How Gather works</p>
-          <h2>A better path for good food.</h2>
-          <p>
-            One connected flow keeps the source, volunteer, recipient, and
-            outcome in view.
-          </p>
-        </div>
-        <div className="home-how__journey">
-          <RouteLine className="home-how__route" variant="wide" />
-          {steps.map(([number, title, detail]) => (
-            <article key={number}>
-              <span>{number}</span>
-              <h3>{title}</h3>
-              <p>{detail}</p>
+    <section aria-labelledby="home-how-title" className="home-how" data-reveal>
+      <Container className="home-how__inner">
+        <header className="home-how__heading">
+          <div>
+            <p className="eyebrow">How Gather works</p>
+            <h2 id="home-how-title">A better path for good food.</h2>
+          </div>
+          <div>
+            <p>
+              Gather helps connect surplus food, volunteers, and recipient organizations in one clear rescue journey.
+            </p>
+            <ButtonLink href="/how-it-works" variant="text">See the full story</ButtonLink>
+          </div>
+        </header>
+
+        <div className="home-how__journey" aria-label="The four moments in a Gather rescue">
+          <RouteLine className="home-how__route" variant="home-process" />
+          {journey.map((step, index) => (
+            <article className={`home-how__step home-how__step--${index + 1}`} key={step.number}>
+              <MediaFrame
+                alt={step.alt}
+                className="home-how__photo"
+                devSrc={step.devSrc}
+                label={step.direction}
+                position={step.position}
+                sizes="(max-width: 700px) 82vw, (max-width: 1100px) 42vw, 20vw"
+                tone={step.tone}
+              />
+              <div><span>{step.number}</span><h3>{step.label}</h3></div>
             </article>
           ))}
         </div>
-        <div className="home-how__closing">
-          <MediaFrame
-            alt="Temporary development photo of a box of fresh food"
-            className="home-how__photo"
-            devSrc="/dev-homepage-assets/home-food-box.jpg"
-            label="Future documentary photography — good food ready to move"
-            position="50% 52%"
-            sizes="(max-width: 720px) 100vw, 44vw"
-            tone="ochre"
-          />
-          <div>
-            <IconMark name="route" />
-            <p>
-              Gather is the connective layer. Food still moves through people,
-              trust, and careful coordination.
-            </p>
-            <ButtonLink href="/how-it-works" variant="text">
-              Follow a rescue from start to finish
-            </ButtonLink>
-          </div>
+      </Container>
+    </section>
+  );
+}
+
+export function HomeMission() {
+  return (
+    <section aria-labelledby="home-mission-title" className="home-mission" data-reveal>
+      <Container className="home-mission__inner">
+        <MediaFrame
+          alt="Temporary development photo of fresh food being handed to another person"
+          className="home-mission__photo"
+          devSrc="/dev-homepage-assets/home-handoff-close.jpg"
+          label="Photo direction: a dignified food handoff in the community"
+          position="50% 52%"
+          sizes="(max-width: 760px) 100vw, 92vw"
+          tone="ochre"
+        />
+        <div className="home-mission__panel">
+          <p className="eyebrow eyebrow--inverse">Why Gather exists</p>
+          <h2 id="home-mission-title">Good food deserves somewhere to go.</h2>
+          <p>
+            Useful surplus should not be thrown away when organizations nearby can use it—and community members are ready to help move it.
+          </p>
         </div>
       </Container>
     </section>
@@ -124,37 +135,35 @@ export function HomeHow() {
 
 export function HomeImpact() {
   return (
-    <section className="home-impact" data-reveal>
+    <section aria-labelledby="home-impact-title" className="home-impact" data-reveal>
       <Container className="home-impact__inner">
-        <div className="home-impact__copy">
-          <p className="eyebrow eyebrow--inverse">Impact, made visible</p>
-          <h2>Every rescue leaves a mark.</h2>
-          <p>
-            Gather is building toward a clear record of food moved, service
-            completed, organizations supported, and waste avoided—without making
-            claims before the data is ready.
-          </p>
-          <ButtonLink href="/impact" variant="light">
-            Explore the impact approach
-          </ButtonLink>
+        <div className="home-impact__story">
+          <div className="home-impact__copy">
+            <p className="eyebrow eyebrow--inverse">Transparent by design</p>
+            <h2 id="home-impact-title">Every rescue leaves a mark.</h2>
+            <p>
+              Gather intends impact reporting to grow from real completed rescue activity—not estimates presented as fact.
+            </p>
+            <ButtonLink href="/impact" variant="light">Explore impact</ButtonLink>
+          </div>
+          <MediaFrame
+            alt="Temporary development photo of fresh food prepared for community use"
+            className="home-impact__photo"
+            devSrc="/dev-homepage-assets/home-food-box.jpg"
+            label="Photo direction: food ready to create community impact"
+            position="50% 54%"
+            sizes="(max-width: 800px) 100vw, 42vw"
+            tone="forest"
+          />
+          <RouteLine className="home-impact__route" variant="home-impact" />
+        </div>
+        <div className="home-impact__metrics-intro">
+          <p>Live community metrics will appear here as Gather grows.</p>
         </div>
         <dl className="home-impact__measures">
-          <div>
-            <dt>Food moved</dt>
-            <dd>—</dd>
-          </div>
-          <div>
-            <dt>Rescues completed</dt>
-            <dd>—</dd>
-          </div>
-          <div>
-            <dt>Volunteer service</dt>
-            <dd>—</dd>
-          </div>
-          <div>
-            <dt>Community reach</dt>
-            <dd>—</dd>
-          </div>
+          {measures.map((measure) => (
+            <div key={measure}><dd aria-label="No value reported yet">—</dd><dt>{measure}</dt></div>
+          ))}
         </dl>
       </Container>
     </section>
@@ -163,29 +172,27 @@ export function HomeImpact() {
 
 export function HomeSupport() {
   return (
-    <section className="home-support" data-reveal>
+    <section aria-labelledby="home-support-title" className="home-support" data-reveal>
       <Container className="home-support__inner">
+        <MediaFrame
+          alt="Temporary development photo of people working together around food"
+          className="home-support__photo"
+          devSrc="/dev-homepage-assets/home-community-team.jpg"
+          label="Photo direction: a community brought together by a rescue"
+          position="50% 49%"
+          sizes="(max-width: 760px) 100vw, 68vw"
+          tone="moss"
+        />
         <div className="home-support__copy">
-          <p className="eyebrow">Power the next rescue</p>
-          <h2>Help the movement go farther.</h2>
-          <p>
-            Support can help Gather strengthen the tools, coordination, and
-            community relationships behind future rescues.
-          </p>
-          <ButtonLink href="/support">See ways to support</ButtonLink>
+          <p className="eyebrow">Keep the route moving</p>
+          <h2 id="home-support-title">Power the next rescue.</h2>
+          <p>Your support helps Gather connect more food, more volunteers, and more communities.</p>
+          <div>
+            <ButtonLink href="/support">Support Gather</ButtonLink>
+            <ButtonLink href="/support" variant="secondary">Partner with Gather</ButtonLink>
+          </div>
         </div>
-        <div className="home-support__media">
-          <MediaFrame
-            alt="Temporary development photo of a close food handoff"
-            className="home-support__photo"
-            devSrc="/dev-homepage-assets/home-handoff-close.jpg"
-            label="Future documentary photography — the next handoff"
-            position="50% 55%"
-            sizes="(max-width: 760px) 100vw, 48vw"
-            tone="forest"
-          />
-          <RouteLine className="home-support__route" variant="arc" />
-        </div>
+        <div aria-hidden="true" className="home-support__signal"><span /><i /></div>
       </Container>
     </section>
   );

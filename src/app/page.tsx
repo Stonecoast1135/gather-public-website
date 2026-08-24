@@ -4,6 +4,7 @@ import {
   HomeHow,
   HomeImpact,
   HomeJoin,
+  HomeMission,
   HomeSupport,
 } from "@/components/sections/home-v2";
 
@@ -19,6 +20,7 @@ export default function Home() {
       <HomeHero />
       <HomeJoin />
       <HomeHow />
+      <HomeMission />
       <HomeImpact />
       <HomeSupport />
     </>
