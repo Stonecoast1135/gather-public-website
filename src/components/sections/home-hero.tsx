@@ -46,6 +46,7 @@ export function HomeHero() {
               alt="Temporary development photo of people moving packed food"
               className="home-hero__frame home-hero__frame--volunteer"
               devSrc="/dev-homepage-assets/home-community-team.jpg"
+              eager
               label="Photo direction: a volunteer moves the rescue"
               position="52% 51%"
               sizes="(max-width: 700px) 68vw, (max-width: 1024px) 36vw, 19vw"
@@ -58,6 +59,7 @@ export function HomeHero() {
               alt="Temporary development photo of a food handoff"
               className="home-hero__frame home-hero__frame--handoff"
               devSrc="/dev-homepage-assets/home-handoff-close.jpg"
+              eager
               label="Photo direction: food reaches the people who can use it"
               position="48% 55%"
               sizes="(max-width: 700px) 55vw, (max-width: 1024px) 32vw, 17vw"

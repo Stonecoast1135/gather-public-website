@@ -7,6 +7,7 @@ type MediaFrameProps = {
   sizes: string;
   className?: string;
   imageClassName?: string;
+  eager?: boolean;
   preload?: boolean;
   position?: string;
   tone?: "sage" | "moss" | "ochre" | "forest";
@@ -19,6 +20,7 @@ export function MediaFrame({
   sizes,
   className = "",
   imageClassName = "",
+  eager = false,
   preload = false,
   position,
   tone = "sage",
@@ -43,6 +45,7 @@ export function MediaFrame({
             alt={alt}
             className={`media-frame__image ${imageClassName}`.trim()}
             fill
+            loading={preload ? undefined : eager ? "eager" : undefined}
             preload={preload}
             sizes={sizes}
             src={devSrc}
